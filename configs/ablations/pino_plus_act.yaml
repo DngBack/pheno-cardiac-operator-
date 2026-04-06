@@ -1,0 +1,11 @@
+# Ablation: PINO + L_act only
+phenotype:
+  alpha_act: 1.0
+  alpha_rep: 0.0
+  alpha_cv: 0.0
+  alpha_dyn: 0.0
+  beta_act: 20.0
+  beta_rep: 20.0
+loss:
+  lambda_phen_max: 0.1
+  warmup_epochs: 100

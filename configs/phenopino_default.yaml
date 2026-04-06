@@ -1,0 +1,54 @@
+model:
+  n_modes:
+  - 8
+  - 16
+  - 16
+  in_channels: 2
+  out_channels: 2
+  hidden_channels: 32
+  projection_channel_ratio: 2
+  mesh_size_cm: 10
+data:
+  train_res: 101
+  eval_res: 101
+  conmul: 1.0
+  frames: 5
+  batch_size: 4
+  batch_size_test: 2
+  t_res_ms: 5.0
+  t_scale: 12.9
+  wavefront_threshold: 0.1
+physics:
+  D: 0.55
+  k: 8.0
+  a: 0.15
+  epsilon: 0.002
+  mu1: 0.2
+  mu2: 0.3
+  b: 0.15
+training:
+  init_epochs: 100
+  pino_epochs: 100
+  pheno_epochs: 200
+  lr: 0.0005
+  weight_decay: 1.0e-05
+  grad_clip: 1.0
+  device: cuda
+  seed: 42
+  eval_interval: 10
+  save_dir: outputs/checkpoints
+loss:
+  lambda_traj: 1.0
+  lambda_pde: 0.01
+  lambda_bc: 0.1
+  lambda_ic: 0.1
+  lambda_phen_max: 0.1
+  warmup_epochs: 100
+phenotype:
+  alpha_act: 1.0
+  alpha_rep: 1.0
+  alpha_cv: 0.2
+  alpha_dyn: 0.5
+  beta_act: 20.0
+  beta_rep: 20.0
+  eps_cv: 0.0001
